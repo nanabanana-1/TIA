@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão 5: Título em HTML – T.I.A</title>
+<link rel="stylesheet" href="missao5.css">
+</head>
+<body id="page-missao-5">
+<header class="topbar">
+  <a class="topbar__brand" href="index.html">T.I.A</a>
+  <nav class="topbar__nav" aria-label="Principal">
+    <a href="painel.html">Painel</a>
+    <a href="suporte.html">Suporte</a>
+  </nav>
+</header>
+<main class="page">
+  <div class="mission">
+    <section id="area-desafio">
+      <div class="card challenge" id="enunciado">
+        <p class="mission__meta">Trilha HTML · 50 XP</p>
+        <h1 class="title title--sm">Missão 5: Título em HTML</h1>
+        <p>Crie o título principal da página. Escolha a tag que abre e fecha o título.</p>
+        <div class="lives" id="tentativas" aria-label="Tentativas restantes">Tentativas: <span class="life life-1"></span><span class="life life-2"></span><span class="life life-3"></span></div>
+      </div>
+      <div class="editor" id="editor-codigo">
+        <div class="editor__bar">index.html</div>
+<pre class="editor__code"><code><span class="editor__line"><span class="tok-kw">&lt;body&gt;</span></span>
+<span class="editor__line">  &lt;<span class="blank"></span>&gt;Bem-vindo à T.I.A&lt;/<span class="blank"></span>&gt;</span>
+<span class="editor__line"><span class="tok-kw">&lt;/body&gt;</span></span></code></pre>
+      </div>
+      <form class="quiz" id="quiz-missao" action="#area-resultado">
+        <div class="attempt g1" id="tentativa-1">
+          <h2 class="attempt__title quiz__title">Tentativa 1 de 3: qual opção completa o código?</h2>
+          <div class="options"><label class="opt" for="t1-1"><input class="vh" type="radio" name="tentativa-1" id="t1-1" value="1">p</label><label class="opt opt--ok" for="t1-2"><input class="vh" type="radio" name="tentativa-1" id="t1-2" value="2">h1</label><label class="opt" for="t1-3"><input class="vh" type="radio" name="tentativa-1" id="t1-3" value="3">a</label><label class="opt" for="t1-4"><input class="vh" type="radio" name="tentativa-1" id="t1-4" value="4">img</label></div>
+        </div><div class="attempt g2" id="tentativa-2">
+          <h2 class="attempt__title quiz__title">Tentativa 2 de 3: qual opção completa o código?</h2>
+          <div class="options"><label class="opt" for="t2-1"><input class="vh" type="radio" name="tentativa-2" id="t2-1" value="1">p</label><label class="opt opt--ok" for="t2-2"><input class="vh" type="radio" name="tentativa-2" id="t2-2" value="2">h1</label><label class="opt" for="t2-3"><input class="vh" type="radio" name="tentativa-2" id="t2-3" value="3">a</label><label class="opt" for="t2-4"><input class="vh" type="radio" name="tentativa-2" id="t2-4" value="4">img</label></div>
+        </div><div class="attempt g3" id="tentativa-3">
+          <h2 class="attempt__title quiz__title">Tentativa 3 de 3: qual opção completa o código?</h2>
+          <div class="options"><label class="opt" for="t3-1"><input class="vh" type="radio" name="tentativa-3" id="t3-1" value="1">p</label><label class="opt opt--ok" for="t3-2"><input class="vh" type="radio" name="tentativa-3" id="t3-2" value="2">h1</label><label class="opt" for="t3-3"><input class="vh" type="radio" name="tentativa-3" id="t3-3" value="3">a</label><label class="opt" for="t3-4"><input class="vh" type="radio" name="tentativa-3" id="t3-4" value="4">img</label></div>
+        </div>
+      </form>
+      <div class="mission__actions">
+        <a class="btn" id="btn-enviar" href="#area-resultado">Enviar Resposta</a>
+        <a class="btn btn--ghost" href="painel.html">Voltar às Missões</a>
+      </div>
+    </section>
+    <aside class="card tia" id="area-resultado" aria-live="polite" aria-label="T.I.A">
+      <div class="tia__head"><svg class="tia__avatar" viewBox="0 0 60 60" aria-hidden="true"><g style="fill:none;stroke:#B19CD9;stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><path d="M10 20 Q30 8 50 20 Q54 40 48 50 Q30 56 12 50 Q6 38 10 20Z"/><path d="M22 30v4M38 30v4"/><path d="M23 42q7 5 14 0"/><path d="M30 8v-5"/></g></svg> T.I.A</div>
+      <p class="tia__bubble msg msg--idle"><span class="hint-tag">Dica:</span>Existem seis níveis de títulos. O principal é o mais importante. Você tem 3 tentativas. Escolha uma opção.</p>
+      <p class="tia__bubble msg msg-g1 msg--1-1"><span class="hint-tag">Quase lá!</span>A tag p cria um parágrafo comum, não um título.</p>
+<p class="tia__bubble msg msg-g1 msg--1-3"><span class="hint-tag">Quase lá!</span>A tag a cria um link. Para título, existem as tags h1 a h6.</p>
+<p class="tia__bubble msg msg-g1 msg--1-4"><span class="hint-tag">Quase lá!</span>A tag img insere uma imagem e não leva texto dentro.</p>
+<p class="tia__bubble msg msg-g2 msg--2-1"><span class="hint-tag">Mais uma chance:</span>A tag p cria um parágrafo comum, não um título. Existem seis níveis de títulos. O principal é o mais importante.</p>
+<p class="tia__bubble msg msg-g2 msg--2-3"><span class="hint-tag">Mais uma chance:</span>A tag a cria um link. Para título, existem as tags h1 a h6. Existem seis níveis de títulos. O principal é o mais importante.</p>
+<p class="tia__bubble msg msg-g2 msg--2-4"><span class="hint-tag">Mais uma chance:</span>A tag img insere uma imagem e não leva texto dentro. Existem seis níveis de títulos. O principal é o mais importante.</p>
+<p class="tia__bubble msg msg-g3 msg--3-1"><span class="hint-tag">Última tentativa!</span>A tag p cria um parágrafo comum, não um título. Existem seis níveis de títulos. O principal é o mais importante.</p>
+<p class="tia__bubble msg msg-g3 msg--3-3"><span class="hint-tag">Última tentativa!</span>A tag a cria um link. Para título, existem as tags h1 a h6. Existem seis níveis de títulos. O principal é o mais importante.</p>
+<p class="tia__bubble msg msg-g3 msg--3-4"><span class="hint-tag">Última tentativa!</span>A tag img insere uma imagem e não leva texto dentro. Existem seis níveis de títulos. O principal é o mais importante.</p>
+      <div class="result-ok" id="resultado-sucesso">
+        <svg class="draw" viewBox="0 0 200 200" role="img" aria-label="Estrela lilás de sete pontas"><path d="M100 15 L116.5 65.8 L166.5 47 L137 91.5 L182.9 118.9 L129.7 123.7 L136.9 176.6 L100 138 L63.1 176.6 L70.3 123.7 L17.1 118.9 L63 91.5 L33.5 47 L83.5 65.8 Z"/><path d="M98 18 L118 64 L168 49 L135 93 L180 121 L131 126 L138 174 L101 140 L61 179 L68 122 L19 117 L65 90 L35 45 L82 68 L100 20" style="opacity:.5"/></svg>
+        <h2 class="title">PARABÉNS! :) Você conseguiu!</h2>
+        <section class="concept" id="bloco-conceito"><span class="concept__label">Conceito:</span><p class="concept__text">h1 é o título principal da página. As tags de título vão de h1 (maior) até h6 (menor).</p></section>
+        <a class="btn btn--block" id="btn-proxima" href="missao6.html">Próxima Missão (+50 XP)</a>
+        <p class="test-links"><a href="painel.html">Voltar às Missões</a></p>
+      </div>
+      <div class="result-fail" id="resultado-erro">
+        <svg class="draw" viewBox="0 0 200 200" role="img" aria-label="Rosto triste rabiscado"><path d="M100 20 C150 18 182 55 180 100 C178 150 140 182 98 180 C52 178 20 145 22 98 C24 55 60 22 104 22"/><path d="M96 24 C140 30 176 60 172 105" style="opacity:.5"/><path d="M70 78 v14 M130 78 v14"/><path d="M65 138 Q100 104 135 138"/><path d="M135 100 q4 10 0 16"/></svg>
+        <h2 class="title">Não foi dessa vez!</h2>
+        <p class="subtitle">Suas 3 tentativas acabaram e a missão foi encerrada.</p>
+        <section class="concept" id="bloco-conceito-erro"><span class="concept__label">Conceito:</span><p class="concept__text">A resposta certa era <code>h1</code>. h1 é o título principal da página. As tags de título vão de h1 (maior) até h6 (menor).</p></section>
+        <a class="btn btn--block" id="btn-tentar" href="missao5.html">Tentar Novamente</a>
+        <p class="test-links"><a href="painel.html">Voltar às Missões</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="footer">
+  <span class="secure-badge"><span class="secure-badge__icon"></span>Conexão segura e dados protegidos</span>
+  <a href="suporte.html">Cibersegurança e Privacidade</a>
+  <a href="suporte.html#ajuda">Suporte Técnico</a>
+  <a href="suporte.html#feedback">Enviar Feedback</a>
+</footer>
+<script src="tia.js" defer></script>
+</body>
+</html>

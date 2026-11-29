@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel – T.I.A</title>
+<style>
+:root{
+  --preto:#0D0D12;--cinza:#181822;--lilas:#E9E6FF;--roxo:#682BD7;
+  --mancha:#2A1E3D;--lavanda:#B19CD9;--branco:#FFFFFF;
+  --sx-str:#F2B8D8;--sx-num:#9BE3C8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;display:flex;flex-direction:column;
+  background:var(--preto);color:var(--lilas);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.6;
+}
+/* Formas orgânicas fixas no fundo */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body::before{
+  top:-230px;left:-230px;width:340px;height:340px;background:var(--lilas);
+  border-radius:58% 42% 63% 37% / 41% 55% 45% 59%;
+}
+body::after{
+  bottom:-240px;right:-220px;width:420px;height:420px;background:var(--roxo);
+  border-radius:44% 56% 38% 62% / 57% 40% 60% 43%;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lavanda);outline-offset:2px}
+img,svg{max-width:100%}
+
+/* Layout */
+.topbar{
+  display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;
+  width:100%;max-width:980px;margin:0 auto;padding:18px 20px;
+}
+.topbar__brand{font-weight:800;font-size:1.5rem;letter-spacing:.18em;color:var(--branco);text-decoration:none}
+.topbar__nav{display:flex;gap:18px}
+.topbar__nav a{text-decoration:none;color:var(--lilas)}
+.topbar__nav a:hover{color:var(--branco);text-decoration:underline}
+.page{flex:1;width:100%;max-width:980px;margin:0 auto;padding:12px 20px 40px}
+.page--center{text-align:center;max-width:640px}
+
+/* Títulos com pincelada */
+.title{
+  display:inline-block;margin:6px 0 18px;padding:10px 28px;
+  font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;line-height:1.2;color:var(--branco);
+  background:var(--mancha);border-radius:48% 52% 45% 55% / 60% 45% 55% 40%;
+}
+.title--sm{font-size:clamp(1.3rem,4vw,1.8rem)}
+.subtitle{color:var(--lilas);margin-bottom:20px}
+.section-title{color:var(--branco);font-size:1.3rem;margin:28px 0 12px}
+
+/* Cards e formulários */
+.card{background:var(--cinza);border:1px solid var(--lavanda);border-radius:18px;padding:22px}
+.form{display:grid;gap:14px}
+.form__label{display:grid;gap:5px;font-size:.92rem;color:var(--lilas)}
+.form__input,.form__textarea,.form__select{
+  width:100%;background:var(--preto);color:var(--branco);font:inherit;
+  border:1px solid var(--lavanda);border-radius:10px;padding:11px 12px;
+}
+.form__textarea{min-height:120px;resize:vertical}
+
+/* Botões */
+.btn{
+  display:inline-block;border:0;border-radius:12px;padding:12px 24px;
+  background:var(--roxo);color:var(--branco);font:inherit;font-weight:700;
+  text-align:center;text-decoration:none;cursor:pointer;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn--ghost{background:transparent;border:1px solid var(--lavanda);color:var(--lilas)}
+.btn--block{display:block;width:100%}
+
+/* Selo de segurança */
+.secure-badge{
+  display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px;
+  border:1px dashed var(--lavanda);border-radius:99px;font-size:.85rem;color:var(--lilas);
+}
+.secure-badge__icon{
+  width:14px;height:11px;margin-top:5px;background:var(--lavanda);border-radius:3px;position:relative;flex:none;
+}
+.secure-badge__icon::before{
+  content:"";position:absolute;left:2px;top:-8px;width:6px;height:8px;
+  border:2px solid var(--lavanda);border-bottom:0;border-radius:6px 6px 0 0;
+}
+
+/* index.html */
+.auth{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.auth__intro p{max-width:46ch;margin-bottom:16px}
+.auth__tabs{display:flex;gap:8px;margin-bottom:16px}
+.auth__tab{flex:1;padding:8px;text-align:center;border:1px solid var(--lavanda);border-radius:10px;font-size:.9rem;text-decoration:none}
+.auth__tab--active{background:var(--roxo);border-color:var(--roxo);color:var(--branco)}
+
+/* painel.html */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{text-align:center;padding:14px}
+.stat__value{display:block;font-size:1.8rem;font-weight:800;color:var(--branco)}
+.xp-bar{height:12px;margin-top:14px;background:var(--preto);border:1px solid var(--lavanda);border-radius:99px;overflow:hidden}
+.xp-bar__fill{height:100%;width:0%;background:var(--roxo)}
+.xp-bar__label{font-size:.85rem;margin-top:6px}
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.track{text-align:center;text-decoration:none;font-weight:700;color:var(--branco)}
+.track--active{border:2px solid var(--roxo)}
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mission-card{display:flex;flex-direction:column;gap:10px}
+.mission-card__title{color:var(--branco);font-size:1.05rem}
+.mission-card__desc{flex:1;font-size:.92rem}
+.mission-card__xp{font-size:.85rem;color:var(--lavanda)}
+
+/* missao.html */
+.mission{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+.challenge__title{color:var(--branco);margin-bottom:6px}
+.editor{margin-top:16px;background:var(--preto);border:1px solid var(--lavanda);border-radius:14px;overflow:hidden}
+.editor__bar{padding:8px 14px;border-bottom:1px solid var(--lavanda);font-size:.8rem;color:var(--lavanda)}
+.editor__code{padding:14px 0;overflow-x:auto;font:.95rem/1.75 "Courier New",monospace;counter-reset:linha;color:var(--lilas)}
+.editor__line{display:block;white-space:pre;padding:0 14px 0 8px}
+.editor__line::before{counter-increment:linha;content:counter(linha);display:inline-block;width:2em;margin-right:12px;text-align:right;color:#5b5478}
+.tok-kw{color:var(--lavanda);font-weight:700}
+.tok-fn{color:var(--branco)}
+.tok-str{color:var(--sx-str)}
+.tok-num{color:var(--sx-num)}
+.tok-cm{color:#6f6a8c;font-style:italic}
+.mission__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.test-links{margin-top:10px;font-size:.85rem;color:var(--lavanda)}
+.test-links a{margin-right:12px}
+.tia{position:sticky;top:12px}
+.tia__head{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:700;color:var(--branco)}
+.tia__avatar{width:52px;height:52px}
+.tia__bubble{position:relative;padding:14px;font-size:.92rem;background:var(--cinza);border:1px solid var(--lavanda);border-radius:14px}
+
+/* sucesso.html / erro.html */
+.draw{width:170px;height:170px;margin:0 auto 6px;display:block}
+.draw *{fill:none;stroke:var(--lavanda);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.concept{
+  margin:22px 0;padding:18px 20px;text-align:left;
+  background:var(--cinza);border:1px solid var(--lavanda);border-radius:14px;
+}
+.concept__label{display:block;margin-bottom:4px;font-weight:800;color:var(--branco)}
+.concept__text{font-style:italic;color:var(--lilas)}
+
+/* suporte.html */
+.support{display:grid;gap:18px}
+.support__list{margin:8px 0 0 20px}
+.support__list li{margin-bottom:6px}
+
+/* Rodapé */
+.footer{
+  width:100%;max-width:980px;margin:0 auto;padding:18px 20px;
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;
+  font-size:.85rem;border-top:1px solid var(--mancha);
+}
+.footer a{color:var(--lilas)}
+.footer .secure-badge{margin-top:0}
+
+@media (max-width:720px){
+  .topbar{justify-content:center;text-align:center}
+  .auth,.mission{grid-template-columns:1fr}
+  .stats,.tracks{grid-template-columns:1fr}
+  .tia{position:static}
+}
+.form__check{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.form__check input{width:18px;height:18px;accent-color:var(--roxo)}
+.form__row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.form__link{font-size:.9rem;color:var(--lavanda)}
+.auth__alt{margin-top:14px;text-align:center;font-size:.9rem}
+.auth__alt a{color:var(--branco);font-weight:700}
+.mission-card__track{font-size:.8rem;color:var(--lavanda)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tracks{grid-template-columns:repeat(4,1fr)}
+.track{cursor:pointer}
+.track:has(input:checked){border:2px solid var(--roxo);background:var(--mancha)}
+.track:has(input:focus-visible){outline:3px solid var(--lavanda);outline-offset:2px}
+.page:has(.track__input[value="python"]:checked) .mission-card:not(.mission-card--python),
+.page:has(.track__input[value="java"]:checked) .mission-card:not(.mission-card--java),
+.page:has(.track__input[value="html"]:checked) .mission-card:not(.mission-card--html){display:none}
+@media (max-width:720px){.tracks{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body id="page-painel">
+<header class="topbar">
+  <a class="topbar__brand" href="index.html">T.I.A</a>
+  <nav class="topbar__nav" aria-label="Principal">
+    <a href="painel.html">Painel</a>
+    <a href="suporte.html">Suporte</a>
+  </nav>
+</header>
+<main class="page">
+  <h1 class="title">Olá, [Nome do Aluno]!</h1>
+  <section class="stats" id="status-aluno" aria-label="Seu progresso">
+    <div class="card stat"><span class="stat__value" id="stat-nivel">1</span>Nível</div>
+    <div class="card stat"><span class="stat__value" id="stat-xp">0</span>XP</div>
+    <div class="card stat"><span class="stat__value" id="stat-ofensiva">0</span>dias seguidos</div>
+  </section>
+  <div class="xp-bar" id="xp-bar"><div class="xp-bar__fill" id="xp-bar-fill"></div></div>
+  <p class="xp-bar__label">0 / 100 XP para o nível 2</p>
+
+  <h2 class="section-title">Escolha sua trilha</h2>
+  <section class="tracks" id="trilhas" role="radiogroup" aria-label="Filtrar missões por trilha">
+    <label class="card track"><input class="vh track__input" type="radio" name="filtro-trilha" value="todas" checked>Todas</label>
+    <label class="card track"><input class="vh track__input" type="radio" name="filtro-trilha" value="python">Python</label>
+    <label class="card track"><input class="vh track__input" type="radio" name="filtro-trilha" value="java">Java</label>
+    <label class="card track"><input class="vh track__input" type="radio" name="filtro-trilha" value="html">HTML</label>
+  </section>
+
+  <h2 class="section-title">Missões</h2>
+  <section class="missions" id="lista-missoes">
+    <article class="card mission-card mission-card--python" id="missao-1">
+      <span class="mission-card__track">Python</span>
+      <h3 class="mission-card__title">Missão 1: Laço range() em Python</h3>
+      <p class="mission-card__desc">Imprima os números de 1 a 5, um por linha.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao1.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--python" id="missao-2">
+      <span class="mission-card__track">Python</span>
+      <h3 class="mission-card__title">Missão 2: if e else</h3>
+      <p class="mission-card__desc">O programa deve imprimir Menor de idade quando a idade for menor que 18.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao2.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--python" id="missao-3">
+      <span class="mission-card__track">Python</span>
+      <h3 class="mission-card__title">Missão 3: Listas e índices</h3>
+      <p class="mission-card__desc">Imprima o último item da lista, a pera.</p>
+      <span class="mission-card__xp">+75 XP</span>
+      <a class="btn" href="missao3.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--java" id="missao-4">
+      <span class="mission-card__track">Java</span>
+      <h3 class="mission-card__title">Missão 4: Olá em Java</h3>
+      <p class="mission-card__desc">Escreva a mensagem na tela e passe para a próxima linha.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao4.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--html" id="missao-5">
+      <span class="mission-card__track">HTML</span>
+      <h3 class="mission-card__title">Missão 5: Título em HTML</h3>
+      <p class="mission-card__desc">Crie o título principal da página.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao5.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--python" id="missao-6">
+      <span class="mission-card__track">Python</span>
+      <h3 class="mission-card__title">Missão 6: Acumulando valores</h3>
+      <p class="mission-card__desc">Some os números 1, 2 e 3 dentro do laço.</p>
+      <span class="mission-card__xp">+75 XP</span>
+      <a class="btn" href="missao6.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--java" id="missao-7">
+      <span class="mission-card__track">Java</span>
+      <h3 class="mission-card__title">Missão 7: Variável inteira em Java</h3>
+      <p class="mission-card__desc">Declare a variável idade para guardar um número inteiro.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao7.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--java" id="missao-8">
+      <span class="mission-card__track">Java</span>
+      <h3 class="mission-card__title">Missão 8: if em Java</h3>
+      <p class="mission-card__desc">Imprima Aprovado quando a nota for maior ou igual a 7.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao8.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--java" id="missao-9">
+      <span class="mission-card__track">Java</span>
+      <h3 class="mission-card__title">Missão 9: Laço for em Java</h3>
+      <p class="mission-card__desc">Imprima os números de 1 a 5.</p>
+      <span class="mission-card__xp">+75 XP</span>
+      <a class="btn" href="missao9.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--html" id="missao-10">
+      <span class="mission-card__track">HTML</span>
+      <h3 class="mission-card__title">Missão 10: Link em HTML</h3>
+      <p class="mission-card__desc">Crie um link clicável para a T.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao10.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--html" id="missao-11">
+      <span class="mission-card__track">HTML</span>
+      <h3 class="mission-card__title">Missão 11: Imagem em HTML</h3>
+      <p class="mission-card__desc">Mostre a imagem foto.</p>
+      <span class="mission-card__xp">+50 XP</span>
+      <a class="btn" href="missao11.html">Iniciar Missão</a>
+    </article>
+    <article class="card mission-card mission-card--html" id="missao-12">
+      <span class="mission-card__track">HTML</span>
+      <h3 class="mission-card__title">Missão 12: Lista em HTML</h3>
+      <p class="mission-card__desc">Crie uma lista com marcadores.</p>
+      <span class="mission-card__xp">+75 XP</span>
+      <a class="btn" href="missao12.html">Iniciar Missão</a>
+    </article>
+  </section>
+</main>
+<footer class="footer">
+  <span class="secure-badge"><span class="secure-badge__icon"></span>Conexão segura e dados protegidos</span>
+  <a href="suporte.html">Cibersegurança e Privacidade</a>
+  <a href="suporte.html#ajuda">Suporte Técnico</a>
+  <a href="suporte.html#feedback">Enviar Feedback</a>
+</footer>
+<script src="tia.js" defer></script>
+</body>
+</html>

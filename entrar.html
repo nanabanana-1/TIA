@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar – T.I.A</title>
+<style href="entrar.css" rel="stylesheet"></style>
+</head>
+<body id="page-entrar">
+<header class="topbar">
+  <a class="topbar__brand" href="index.html">T.I.A</a>
+  <nav class="topbar__nav" aria-label="Principal">
+    <a href="painel.html">Painel</a>
+    <a href="suporte.html">Suporte</a>
+  </nav>
+</header>
+<main class="page">
+  <div class="auth">
+    <section class="auth__intro" id="boas-vindas">
+      <h1 class="title">Que bom te ver de volta!</h1>
+      <p>Entre para continuar suas missões de onde parou. Seu XP e sua ofensiva estão te esperando.</p>
+      <span class="secure-badge"><span class="secure-badge__icon"></span>Conexão segura · Seus dados protegidos</span>
+    </section>
+    <section class="card auth__box" id="login-box">
+      <div class="auth__tabs">
+        <a class="auth__tab" href="index.html">Criar conta</a>
+        <a class="auth__tab auth__tab--active" href="entrar.html">Entrar</a>
+      </div>
+      <form class="form" id="form-login" action="painel.html">
+        <label class="form__label">E-mail <input class="form__input" id="input-email" type="email" placeholder="voce@exemplo.com" autocomplete="email"></label>
+        <label class="form__label">Senha <input class="form__input" id="input-senha" type="password" placeholder="Sua senha" autocomplete="current-password"></label>
+        <div class="form__row">
+          <label class="form__check"><input type="checkbox" id="check-lembrar"> Manter conectado</label>
+          <a class="form__link" id="link-esqueci" href="suporte.html#ajuda">Esqueci minha senha</a>
+        </div>
+        <a class="btn btn--block" id="btn-entrar" href="painel.html">Entrar</a>
+      </form>
+      <p class="auth__alt">Ainda não tem conta? <a href="index.html">Criar conta</a></p>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <span class="secure-badge"><span class="secure-badge__icon"></span>Conexão segura e dados protegidos</span>
+  <a href="suporte.html">Cibersegurança e Privacidade</a>
+  <a href="suporte.html#ajuda">Suporte Técnico</a>
+  <a href="suporte.html#feedback">Enviar Feedback</a>
+</footer>
+
+<script src="tia.js" defer></script>
+</body>
+</html>
